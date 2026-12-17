@@ -35,8 +35,8 @@ BOOTLOADER_ENTRY_DIR=packages/$(BOOTLOADER_NAME)
 BOOTLOADER_SOURCE_DIR=$(BOOTLOADER_ENTRY_DIR)/src
 BOOTLOADER_BUILD_DIR=$(BOOTLOADER_ENTRY_DIR)/build
 BOOTLOADER_OBJECT_DIR=$(BOOTLOADER_ENTRY_DIR)/obj
-BOOTLOADER_SOURCES=$(wildcard $(BOOTLOADER_SOURCE_DIR)/*.s)
-BOOTLOADER_OBJECTS=$(patsubst $(BOOTLOADER_SOURCE_DIR)/%.s, $(BOOTLOADER_OBJECT_DIR)/%.o, $(BOOTLOADER_SOURCES))
+BOOTLOADER_SOURCES=$(wildcard $(BOOTLOADER_SOURCE_DIR)/*.asm)
+BOOTLOADER_OBJECTS=$(patsubst $(BOOTLOADER_SOURCE_DIR)/%.asm, $(BOOTLOADER_OBJECT_DIR)/%.o, $(BOOTLOADER_SOURCES))
 
 BOOTLOADER_ASSEMBLER=as
 
@@ -53,9 +53,9 @@ bootloader_clean:
 	rm -rf $(BOOTLOADER_OBJECT_DIR)/*;
 	@printf "\nCompleted step 'bootloader_clean'\n\n"
 
-# This will assemble all .s (assembly) files to .o (object) files
+# This will assemble all .asm (assembly) files to .o (object) files
 # ASM is a Makefile variable for the assembler
-$(BOOTLOADER_OBJECT_DIR)/%.o: $(BOOTLOADER_SOURCE_DIR)/%.s
+$(BOOTLOADER_OBJECT_DIR)/%.o: $(BOOTLOADER_SOURCE_DIR)/%.asm
 	$(BOOTLOADER_ASSEMBLER) -o $@ -c $< $(BOOTLOADER_GFLAGS)
 
 # This will link the object files into a binary
